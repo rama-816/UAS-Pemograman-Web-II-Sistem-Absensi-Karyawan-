@@ -173,6 +173,11 @@ UAS_07TPLE004_231011402168_RAMA-ACHMAD-FADILLAH/
 ├── logout.php
 ├── dashboard.php
 ├── .htaccess
+├── Dockerfile
+├── railway.json
+├── docker/
+│   ├── entrypoint.sh   # menjalankan Apache pada PORT Railway + init DB
+│   └── init-db.php     # import database.sql bila database masih kosong
 ├── config/
 │   ├── app.php
 │   └── database.php
@@ -192,15 +197,23 @@ UAS_07TPLE004_231011402168_RAMA-ACHMAD-FADILLAH/
 
 ## Hosting
 
-Hosting web: **belum di-deploy / placeholder**.
-Aplikasi ini disiapkan untuk di-hosting (boleh subdomain, mis.
-`absensi.<domain-anda>` atau hosting PHP/MySQL seperti Niagahoster,
-Hostinger, atau server kampus) setelah source code dan `database.sql`
-di-upload ke siklik.id/5fWV3hcG. Untuk penilaian, jalankan secara lokal
-sesuai langkah instalasi di atas, atau isi URL hosting di sini setelah
-deploy:
-- URL aplikasi: *(isi setelah hosting)*
-- Panel hosting / subdomain: *(isi setelah hosting)*
+- Nama hosting: Railway
+- URL website: https://uas-pemograman-web-ii-sistem-absensi-karyawan-production.up.railway.app
+- Hosting backend: Railway (PHP native/Apache melalui Dockerfile)
+- Database: MySQL (service MySQL di Railway)
+- Status deployment: Berhasil
+- Repository: https://github.com/rama-816/UAS-Pemograman-Web-II-Sistem-Absensi-Karyawan-
+
+Cara mengakses aplikasi:
+
+1. Buka URL website di atas.
+2. Login memakai salah satu akun demo pada bagian **Akun Demo**.
+3. Setelah login, pengguna diarahkan ke dashboard sesuai role
+   Admin, HRD, atau Karyawan.
+
+Deployment terhubung ke branch `main` repository GitHub. Koneksi database
+di Railway dibaca dari environment variable `MYSQL_URL` yang mereferensikan
+service MySQL; kredensial database tidak ditulis di source code.
 
 ## Catatan
 
