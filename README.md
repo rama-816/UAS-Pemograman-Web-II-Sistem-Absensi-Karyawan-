@@ -215,8 +215,3 @@ Deployment terhubung ke branch `main` repository GitHub. Koneksi database
 di Railway dibaca dari environment variable `MYSQL_URL` yang mereferensikan
 service MySQL; kredensial database tidak ditulis di source code.
 
-## Catatan
-
-- Ganti password akun demo setelah instalasi di lingkungan produksi.
-- File ini (README + `database.sql` + source code) adalah satu paket
-  dengan nama `UAS_07TPLE004_231011402168_RAMA-ACHMAD-FADILLAH`.
